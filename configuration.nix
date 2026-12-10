@@ -93,6 +93,7 @@ in
 			graphicsmagick
 			python3
 			mysqltuner
+			iamb # Matrix-Client fürs Terminal (Ersatz für matrix-commander, ohne olm)
 			];
 
 
