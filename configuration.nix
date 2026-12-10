@@ -97,6 +97,9 @@ in
 matrix-commander
 			];
 
+	# matrix-commander braucht olm (veraltet, als insecure markiert)
+	nixpkgs.config.permittedInsecurePackages = [ "olm-3.2.16" ];
+
 	virtualisation.docker = {
 		enable = true;
 	};
