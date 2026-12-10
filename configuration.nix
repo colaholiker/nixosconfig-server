@@ -33,7 +33,6 @@ in
 			./fail2ban.nix
 			./timer/imapsync_svwtosvbalingen.nix
 			./timer/imapsync_colatogmail.nix
-			./timer/imapsync_audiotogmail.nix
 			./timer/matomo.nix
 			./timer/backup.nix
 			./timer/typo3_staticfilecache.nix
