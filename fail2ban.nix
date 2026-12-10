@@ -17,6 +17,13 @@ in
       overalljails = true; # Calculate the bantime based on all the violations
     };
     jails = {
+      # NixOS bringt einen sshd-Jail mit, der aber nur services.openssh.ports (22) kennt.
+      # SSH lauscht zusätzlich auf 443 (siehe configuration.nix), daher beide Ports sperren.
+      # Hinweis: Eine gesperrte IP erreicht damit auch die Websites per HTTPS nicht mehr.
+      sshd.settings = {
+        port = "22,443";
+        filter = "sshd[mode=aggressive]";
+      };
       apache-nohome-iptables.settings = {
         # Block an IP address if it accesses a non-existent
         # home directory more than 5 times in 10 minutes,

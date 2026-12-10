@@ -23,6 +23,8 @@
                 unitConfig.AssertPathExists = [ "/etc/secrets/imapsync/waskurzes-colaholiker.pass" "/etc/secrets/imapsync/sduring83-gmail.pass" ];
                 serviceConfig = {
                         Type = "oneshot";
+                        # Hängender Sync darf nixos-rebuild switch nicht blockieren
+                        TimeoutStartSec = "10min";
                         User = "colaholiker";
                 };
         };

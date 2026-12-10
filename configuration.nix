@@ -121,6 +121,7 @@ in
 # Enable the OpenSSH daemon.
 	services.openssh = {
 		enable = true;
+		settings.PermitRootLogin = "no";
 		listenAddresses = [
 		{
 			addr = "94.130.190.14";

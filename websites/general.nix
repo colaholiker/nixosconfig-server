@@ -49,15 +49,16 @@ in
 {
 	users.extraUsers = lib.genAttrs domains
 		(user: {
-		 isNormalUser = true;
+		 # Nur Dienst-User für PHP-FPM/Timer, kein SSH-Login.
+		 # Dateien bearbeitest du über die bindfs-Mounts unter /home/colaholiker/www/.
+		 # Befehle als Website-User: sudo -u <domain> <befehl>
+		 isSystemUser = true;
+		 shell = "${pkgs.shadow}/bin/nologin";
+		 createHome = true;
 		 #group = "${user}";
 		 group = "wwwrun";
 		 home = "/var/www/${user}";
 		 homeMode = "750";
-
-		 openssh.authorizedKeys.keys = [
-		 "ssh-rsa AAAAB3NzaC1yc2EAAAABJQAAAQEAimKdi6e/ySszoRksbU2e+MAxw5//sfabYrEdCkKaSW1K36tzXpxM/ddDgUrXIz7/xNJRLqALQvE+ZH6vtWg8k+ZSM25JDb5eFhTICXvQ/Xod5w0NC5dUsui7kRTTXqaUCXT+kdrI1COYqC7b7sLgX0Kq0CdDzZ7s35vqmapHskhKIGiGpsDO9s0ps2cjp2RmGj8Do1gOswAvuYHc6XcjNmugi7qZDDajYgWS3oMEQDNi9qZb4FWn2lS9Cti8n9ucN69QdDv9hxV1adxdf/pVqiIdWmAAxwEc+Ysx3NtY/xZpVg0ibkrLeWhPtCSsVZak1wz8xPv6Uf2LkmGegt+e2w== Sebastian During"
-		 ];
 		 });
 
 	users.groups = lib.genAttrs domains
@@ -106,14 +107,8 @@ in
 					"filter"
 					"brotli"
 				     ];
-				     phpOptions = 
-				     ''	
-				     display_errors = off;
-				     date.timezone = "Europe/Berlin";
-				     sendmail_from = "noreply@svbalingen.de";
-				     post_max_size=30M;
-				     upload_max_filesize=30M;
-				     '';
+				     # Kein services.httpd.phpOptions: wirkt nur mit enablePHP (mod_php).
+				     # PHP läuft über PHP-FPM, Einstellungen siehe services.phpfpm.pools unten.
 				     adminAddr = "webmaster@svbalingen.de";
 
 				     virtualHosts = lib.genAttrs domains
