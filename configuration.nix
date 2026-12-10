@@ -252,12 +252,13 @@ in
   system.autoUpgrade = {
     enable = true;
     allowReboot = true;
-    flake = "github:colaholiker/nixosconfig-server#nixos1";
+    # git+https statt github:, weil Nix auf dem Server keine GitHub-Archive laden kann
+    flake = "git+https://github.com/colaholiker/nixosconfig-server#nixos1";
     upgrade = false;
     flags = [
       "--override-input"
       "nixpkgs"
-      "github:NixOS/nixpkgs/nixos-26.05-small"
+      "https://channels.nixos.org/nixos-26.05-small/nixexprs.tar.xz"
     ];
   };
 

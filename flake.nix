@@ -3,8 +3,10 @@
 
   inputs = {
     # Gleicher Stand wie der bisherige Channel nixos-26.05-small.
+    # Bewusst vom Channel-Server statt github:NixOS/nixpkgs: Auf dem Server scheitern
+    # Nix-Downloads von GitHub-Archiven (Zertifikatsfehler), channels.nixos.org geht.
     # Aktualisieren: nix flake update  (oder automatisch über system.autoUpgrade)
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05-small";
+    nixpkgs.url = "https://channels.nixos.org/nixos-26.05-small/nixexprs.tar.xz";
   };
 
   outputs =
