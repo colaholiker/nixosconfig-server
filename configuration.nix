@@ -252,6 +252,12 @@ in
   system.autoUpgrade = {
     enable = true;
     allowReboot = true;
+    # Neustart nur nachts. Das Upgrade läuft standardmäßig um 04:40 (dates),
+    # holt der Timer einen verpassten Lauf tagsüber nach, wird nicht neu gestartet.
+    rebootWindow = {
+      lower = "03:00";
+      upper = "05:00";
+    };
     # git+https statt github:, weil Nix auf dem Server keine GitHub-Archive laden kann
     flake = "git+https://github.com/colaholiker/nixosconfig-server#nixos1";
     upgrade = false;

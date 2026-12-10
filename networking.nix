@@ -4,8 +4,11 @@
   # This file was populated at runtime with the networking
   # details gathered from the active system.
   networking = {
+    # Höchstens 3 Einträge (glibc). Google bleibt erster, dazu die Hetzner-Resolver.
     nameservers = [
       "8.8.8.8"
+      "185.12.64.1"
+      "2a01:4ff:ff00::add:1"
     ];
 
     defaultGateway = {
