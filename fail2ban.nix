@@ -1,7 +1,12 @@
-{ config, lib, pkgs, nix, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  nix,
+  ...
+}:
 
 let
-
 
 in
 {
@@ -33,9 +38,9 @@ in
         logpath = "/var/log/httpd/error*";
         backend = "auto";
         findtime = 600;
-        bantime  = 600;
+        bantime = 600;
         maxretry = 5;
       };
     };
-  }; 
+  };
 }
