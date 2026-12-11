@@ -7,12 +7,19 @@
 }:
 
 let
-
+  # Monitoring-IPs von UptimeRobot, nie sperren.
+  # Quelle: https://uptimerobot.com/inc/files/ips/IPv4andIPv6.txt
+  # Aktualisieren:
+  #   curl -s https://uptimerobot.com/inc/files/ips/IPv4andIPv6.txt | tr -d '\r' | sed '/^\s*$/d' > uptimerobot-ips.txt
+  uptimeRobotIPs = lib.filter (ip: ip != "") (
+    map lib.trim (lib.splitString "\n" (builtins.readFile ./uptimerobot-ips.txt))
+  );
 in
 {
 
   services.fail2ban = {
     enable = true;
+    ignoreIP = uptimeRobotIPs;
     bantime = "24h"; # Ban IPs for one day on the first ban
     bantime-increment = {
       enable = true; # Enable increment of bantime after each violation
