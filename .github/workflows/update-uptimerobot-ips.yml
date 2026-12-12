@@ -1,0 +1,60 @@
+# Aktualisiert uptimerobot-ips.txt (fail2ban-Ausnahmen, siehe fail2ban.nix).
+# Änderungen werden direkt auf main committet und vom nächsten system.autoUpgrade übernommen.
+name: UptimeRobot-IPs aktualisieren
+
+on:
+  schedule:
+    - cron: "17 3 * * 1" # montags 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-uptimerobot-ips
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Liste herunterladen
+        run: |
+          set -euo pipefail
+          curl -fsS --retry 3 --max-time 60 https://uptimerobot.com/inc/files/ips/IPv4andIPv6.txt \
+            | tr -d '\r' | sed '/^\s*$/d' > new.txt
+
+      - name: Liste prüfen
+        run: |
+          set -euo pipefail
+          # Nur IPv4/IPv6-Adressen (optional mit Präfix), sonst würde fail2ban Müll bekommen
+          if grep -vqE '^[0-9A-Fa-f:.]+(/[0-9]{1,3})?$' new.txt; then
+            echo "::error::Ungültige Zeilen in der heruntergeladenen Liste:"
+            grep -vE '^[0-9A-Fa-f:.]+(/[0-9]{1,3})?$' new.txt | head -20
+            exit 1
+          fi
+          new=$(wc -l < new.txt)
+          old=$(wc -l < uptimerobot-ips.txt)
+          echo "Bisher: $old, neu: $new"
+          # Schutz vor kaputten/abgeschnittenen Downloads
+          if [ "$new" -lt 50 ] || [ "$new" -lt $((old / 2)) ]; then
+            echo "::error::Liste verdächtig kurz ($new Einträge, bisher $old), breche ab."
+            exit 1
+          fi
+          mv new.txt uptimerobot-ips.txt
+
+      - name: Committen, falls geändert
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- uptimerobot-ips.txt; then
+            echo "Keine Änderungen."
+            exit 0
+          fi
+          git diff --stat -- uptimerobot-ips.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add uptimerobot-ips.txt
+          git commit -m "fail2ban: UptimeRobot-IPs aktualisiert"
+          git push

@@ -9,7 +9,8 @@
 let
   # Monitoring-IPs von UptimeRobot, nie sperren.
   # Quelle: https://uptimerobot.com/inc/files/ips/IPv4andIPv6.txt
-  # Aktualisieren:
+  # Wird wöchentlich per GitHub Action aktualisiert (.github/workflows/update-uptimerobot-ips.yml).
+  # Von Hand:
   #   curl -s https://uptimerobot.com/inc/files/ips/IPv4andIPv6.txt | tr -d '\r' | sed '/^\s*$/d' > uptimerobot-ips.txt
   uptimeRobotIPs = lib.filter (ip: ip != "") (
     map lib.trim (lib.splitString "\n" (builtins.readFile ./uptimerobot-ips.txt))
